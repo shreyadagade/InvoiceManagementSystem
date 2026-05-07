@@ -1,0 +1,48 @@
+﻿<input type="button" value="Add Product" onclick="AddNewProduct()" class="btn btn-primary"/>
+
+<div class="modal fade" id="productmodal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Product Form</h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label>Product Id</label>
+                    <input type="text" id="txtproduct_id" class="form-control" disabled/>
+                </div>
+
+                <div class="mb-3">
+                    <label>Product Name</label>
+                    <input type="text" id="txtproduct_name" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Rate</label>
+                    <input type="text" id="txtrate" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>GST</label>
+                    <input type="text" id="txtgst" class="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <label>Stock Quantity</label>
+                    <input type="text" id="txtstock" class="form-control"/>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <input type="button" value="Submit" id="btnsubmit" class="btn btn-primary" onclick="SubmitData()"/>
+                <input type="button" value="Update" id="btnupdate" class="btn btn-info" onclick="UpdateData()"/>
+                <input type="button" value="Cancel"  class="btn btn-danger" onclick="ClearData()"/>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+

@@ -1,0 +1,21 @@
+﻿@model Tblcustomer
+@{
+    ViewData["Title"] = "EditCustomer";
+    Layout = "~/Views/Shared/MyLayout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            @Html.Partial("~/Views/Shared/Customer/CustomerPartialForm.cshtml")
+        </div>
+
+        <div class="col-md-8">
+            @Html.Partial("~/Views/Shared/Customer/CustomerPartialTable.cshtml")
+        </div>
+
+    </div>
+
+</div>
+
+

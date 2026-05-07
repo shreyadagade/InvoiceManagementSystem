@@ -1,0 +1,20 @@
+﻿@model Tblproduct
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/MyLayout.cshtml";
+}
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<div class="container-fluid">
+    <div class="mb-3">
+        @Html.Partial("~/Views/Shared/Product/ProductPartialForm.cshtml")
+    </div>
+
+    <div class="mb-3">
+        @Html.Partial("~/Views/Shared/Product/ProductPartialTable.cshtml")
+    </div>
+</div>
+
+<script src="~/scripts/ProductOperation.js"></script>
+

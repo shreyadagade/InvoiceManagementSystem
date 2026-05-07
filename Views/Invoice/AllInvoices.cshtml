@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewData["Title"] = "AllInvoices";
+    Layout = "~/Views/Shared/MyLayout.cshtml";
+}
+
+<a href="/Invoice/Index" class="btn btn-primary m-2">New Invoice</a>
+<h4 style="text-align:center">All Invoices</h4>
+<table class="table table-bordered m-2">
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Invoice Date</th>
+            <th>Customer Name</th>
+            <th>Total Amount</th>
+            <th>Paid Amount</th>
+            <th>Remaining Amount</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int i = 1;
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@i</td>
+                <td>@item.InvoiceDate.ToShortDateString()</td>
+                <td>@item.CustomerName</td>
+                <td>@item.TotalAmount</td>
+                <td>@item.PaidAmount</td>
+                <td>@item.RemainingAmount</td>
+                <td>@item.Status</td>
+                <td>
+                    <a href="/Invoice/PayNow/@item.InvoiceId" class="btn btn-info btn-sm text-white">Pay Now</a>
+                    <a href="/Invoice/ViewInvoice/@item.InvoiceId" class="btn btn-warning btn-sm text-white">View Invoice</a>
+                </td>
+            </tr>
+            i++;
+
+        }
+    </tbody>
+</table>
+

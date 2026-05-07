@@ -1,0 +1,20 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/MyLayout.cshtml";
+}
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<a href="/Invoice/AllInvoices" class="btn btn-primary m-2">All Invoices</a>
+
+
+<div class="container-fluid">
+
+    <div class="mb-3">
+        @Html.Partial("~/Views/Shared/Invoice/InvoicePartialForm.cshtml")
+    </div>
+</div>
+
+<script src="~/scripts/InvoiceOperation.js"></script>
+

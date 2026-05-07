@@ -1,0 +1,63 @@
+﻿@model Tblcustomer
+
+@if (ViewBag.msg != null)
+{
+    <script>
+        setTimeout(function()
+        {
+            document.getElementById("dv").setAttribute("hidden","hidden");
+        }, 3000);
+    </script>
+
+    <div class="alert alert-success alert-dismissible fade show" id="dv">
+        <strong>Success!!</strong> @ViewBag.msg
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card">
+        <div class="card-header">
+            <h5>@ViewBag.heading</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="mt-2">
+                <label>Customer Id</label>
+                @Html.TextBoxFor(e => e.CustomerId, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+
+            <div class="mt-2">
+                <label>Customer Name</label>
+                @Html.TextBoxFor(e => e.CustomerName, new { @class = "form-control", @placeholder = "Enter CustomerName" })
+            </div>
+
+            <div class="mt-2">
+                <label> Email Address</label>
+                @Html.TextBoxFor(e => e.EmailAddress, new { @class = "form-control", @placeholder = "Enter EmailAddress" })
+            </div>
+
+            <div class="mt-2">
+                <label>Mobile Number</label>
+                @Html.TextBoxFor(e => e.MobileNumber, new { @class = "form-control", @placeholder = "Enter MobileNumber" })
+            </div>
+
+            <div class="mt-2">
+                <label>City</label>
+                @Html.TextBoxFor(e => e.City, new { @class = "form-control", @placeholder = "Enter City" })
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <input type="submit" value="@ViewBag.btnlabel" class="@ViewBag.btncolor" />
+            <input type="reset" value="Clear" class="btn btn-danger" />
+
+            @if (ViewBag.btnstatus)
+            {
+                <a href="/Customer/AddCustomer" class="btn btn-info">Back</a>
+            }
+        </div>
+
+    </div>
+}

@@ -1,0 +1,128 @@
+﻿@model TblinvoiceDetail
+@{
+    ViewData["Title"] = "ViewInvoice";
+    Layout = "~/Views/Shared/MyLayout.cshtml";
+    Tblcustomer c = (Tblcustomer)ViewData["customer"];
+    List<TblinvoiceProduct> products = (List<TblinvoiceProduct>)ViewData["products"];
+    List<TblinvoicePayment> payments = (List<TblinvoicePayment>)ViewData["payments"];
+}
+
+<input type="button" value="Print Invoice" class="btn btn-primary m-2" onclick="PrintInvoice()" />
+<div id="dv" class="m-2">
+    <div class="row m-1">
+        <h3 style="text-align:center">!! Invoice !!</h3>
+        <table class="table table-borderless">
+            <tr>
+                <td style="width:70%">
+                    <div>Customer Name: <b>@c.CustomerName</b></div>
+                    <div>Email: <b>@c.EmailAddress</b></div>
+                    <div>Mobile: <b>@c.MobileNumber</b></div>
+                    <div>City: <b>@c.City</b></div>
+
+                </td>
+                <td>
+                    <div>#Invoice: <b>@Model.InvoiceId</b></div>
+                    <div>Date: <b>@Model.InvoiceDate.ToShortDateString()</b></div>
+                    <div>Total Amount: <b>@Model.TotalAmount</b></div>
+
+                </td>
+            </tr>
+        </table>
+    </div>
+    <hr />
+    <div class="row m-1">
+        <h4 style="text-align:center">Products</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>Product Name</th>
+                    <th>Rate</th>
+                    <th>Gst</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int i = 1;
+                    float finalamount = 0;
+                }
+                @foreach (var p in products)
+                {
+                    float total = (float)((p.Product.Rate + (p.Product.Rate * p.Product.Gst / 100)) * p.Quantity);
+                    finalamount += total;
+                    <tr>
+                        <td>@i</td>
+                        <td>@p.Product.ProductName</td>
+                        <td>@p.Product.Rate</td>
+                        <td>@p.Product.Gst</td>
+                        <td>@p.Quantity</td>
+                        <td>@total</td>
+
+                    </tr>
+                    i++;
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5" style="text-align:right">Total</td>
+                    <td><b>@finalamount</b></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <hr />
+    <div class="row m-1">
+        <h4 style="text-align:center">Payment History</h4>
+        @if (payments.Count > 0)
+        {
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr No</th>
+                        <th>Payment Date</th>
+                        <th>Payment Amount</th>
+                        <th>Payment Mode</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        i = 1;
+                    }
+                    @foreach (var item in payments)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.PaymentDate.Value.ToShortDateString()</td>
+                            <td>@item.PaymentAmount</td>
+                            <td>@item.PaymentMode</td>
+                            <td>@item.PaymentDescription</td>
+                        </tr>
+                        i++;
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <h4 style="color:red;text-align:center">No Payment yet</h4>
+        }
+    </div>
+
+</div>
+
+<script>
+    function PrintInvoice(){
+          var printContents = document.getElementById("dv").innerHTML;
+       var originalContents = document.body.innerHTML;
+
+       document.body.innerHTML = printContents;
+
+       window.print();
+
+       document.body.innerHTML = originalContents;
+    }
+</script>

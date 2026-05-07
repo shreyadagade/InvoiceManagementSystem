@@ -1,0 +1,84 @@
+﻿@model TblinvoicePayment
+@{
+    ViewData["Title"] = "PayNow";
+    Layout = "~/Views/Shared/MyLayout.cshtml";
+    InvoiceModel m = (InvoiceModel)ViewData["invoice"];
+}
+
+<div class="row">
+    <div class="col-md-8">
+        @using (Html.BeginForm())
+        {
+            @Html.HiddenFor(e => e.InvoiceId)
+            <div class="card">
+                <div class="card-header">
+                    <h4>Pay Invoice</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label>Invoice Date</label>
+                                <input type="text" value="@m.InvoiceDate.Value.ToShortDateString()" class="form-control" disabled />
+                            </div>
+                            <div class="mb-3">
+                                <label>Customer Name</label>
+                                <input type="text" value="@m.CustomerName" class="form-control" disabled />
+                            </div>
+                            <div class="mb-3">
+                                <label>Total Amount</label>
+                                <input type="text" value="@m.TotalAmount" class="form-control" disabled />
+                            </div>
+                            <div class="mb-3">
+                                <label>Paid Amount</label>
+                                <input type="text" value="@m.PaidAmount" class="form-control" disabled />
+                            </div>
+                            <div class="mb-3">
+                                <label>Remaining Amount</label>
+                                <input type="text" value="@m.RemainingAmount" class="form-control" disabled />
+                            </div>
+
+
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label>Payment Date</label>
+                                @Html.TextBoxFor(e => e.PaymentDate, new { @class = "form-control", @type = "date" })
+                            </div>
+                            <div class="mb-3">
+                                <label>Payment Amount</label>
+                                @Html.TextBoxFor(e => e.PaymentAmount, new { @class = "form-control" })
+                            </div>
+                            <div class="mb-3">
+                                <label>Payment Mode</label>
+                                @Html.TextBoxFor(e => e.PaymentMode, new { @class = "form-control" })
+                            </div>
+                            <div class="mb-3">
+                                <label>Payment Description</label>
+                                @Html.TextAreaFor(e => e.PaymentDescription, new { @class = "form-control" })
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <div class="card-footer" style="text-align:right">
+                    @if (m.RemainingAmount > 0)
+                    {
+                        <input type="submit" value="Submit" class="btn btn-primary" />
+                    }
+                    else
+                    {
+                        <b style="color:green">Full Paid</b>
+                    }
+                </div>
+            </div>
+
+        }
+        <h4>@ViewBag.msg</h4>
+    </div>
+</div>
+
+
